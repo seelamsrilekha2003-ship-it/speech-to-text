@@ -31,6 +31,10 @@ class Settings(BaseSettings):
     def normalize_database_url(cls, value: str) -> str:
         if value.startswith("mysql://"):
             return value.replace("mysql://", "mysql+pymysql://", 1)
+        if value.startswith("postgres://"):
+            return value.replace("postgres://", "postgresql+psycopg://", 1)
+        if value.startswith("postgresql://"):
+            return value.replace("postgresql://", "postgresql+psycopg://", 1)
         return value
 
     def get_cors_origins(self) -> List[str]:

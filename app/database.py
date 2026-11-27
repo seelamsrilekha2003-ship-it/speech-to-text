@@ -11,7 +11,7 @@ from app.config import settings
 logger = logging.getLogger(__name__)
 
 # ---------------------------------------------------------------------------
-# Engine — PyMySQL driver for MySQL
+# Engine
 # ---------------------------------------------------------------------------
 engine = create_engine(
     settings.DATABASE_URL,
@@ -42,9 +42,9 @@ def get_db():
 # ---------------------------------------------------------------------------
 def init_db() -> None:
     """Create database and all tables defined via SQLAlchemy models."""
-    is_sqlite = settings.DATABASE_URL.startswith("sqlite")
+    is_mysql = settings.DATABASE_URL.startswith("mysql")
 
-    if not is_sqlite:
+    if is_mysql:
         # Ensure the MySQL database itself exists before creating tables
         db_name = settings.DATABASE_URL.rsplit("/", 1)[-1].split("?")[0]
         root_url = settings.DATABASE_URL.rsplit("/", 1)[0]

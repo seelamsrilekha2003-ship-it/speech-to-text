@@ -219,18 +219,20 @@ tests/test_transcriptions.py::test_get_transcriptions_with_data PASSED
 
 ## Production Deployment
 
-### Railway
+### Free demo deploy (Render + Neon)
 
-1. Create a Railway project and deploy this GitHub repository:
-   `https://github.com/seelamsrilekha2003-ship-it/speech-to-text`
-2. Add a MySQL service to the project.
-3. In the app service's Variables, set:
-   - `GEMINI_API_KEY` to your Gemini API key (add it in Railway; do not commit it).
-   - `DATABASE_URL` to the MySQL service URL reference, for example
-     `${{MySQL.MYSQL_URL}}` if the database service is named `MySQL`.
-4. Railway reads `railway.json`, starts the FastAPI app, and provides an HTTPS
-   domain. Open that domain to use the app; live transcription uses secure
-   WebSockets automatically.
+1. Create a free PostgreSQL database on Neon and copy its pooled connection
+   string. Keep the `sslmode=require` option.
+2. In Render, create a Blueprint from this GitHub repository and select the
+   Free plan. Render reads `render.yaml` to configure the web service.
+3. In the Render service's environment, set:
+   - `GEMINI_API_KEY` to your Gemini API key.
+   - `DATABASE_URL` to the Neon connection string.
+4. Open the Render URL. Live transcription uses secure WebSockets automatically.
+
+Render's free web service sleeps after 15 minutes without traffic and can take
+about a minute to wake. Neon Free is persistent but has usage limits; review the
+current provider limits before sharing the app for extended use.
 
 ### Docker (recommended)
 
@@ -254,7 +256,7 @@ docker run -p 8000:8000 --env-file .env speech-to-text
 | Platform | Notes |
 |----------|-------|
 | **Google Cloud Run** | Native support, easy HTTPS |
-| **Railway** | MySQL addon available |
+| **Neon** | Managed PostgreSQL database |
 | **Render** | Free tier available |
 | **AWS ECS** | Use RDS for MySQL |
 
