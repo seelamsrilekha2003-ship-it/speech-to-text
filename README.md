@@ -219,6 +219,19 @@ tests/test_transcriptions.py::test_get_transcriptions_with_data PASSED
 
 ## Production Deployment
 
+### Railway
+
+1. Create a Railway project and deploy this GitHub repository:
+   `https://github.com/seelamsrilekha2003-ship-it/speech-to-text`
+2. Add a MySQL service to the project.
+3. In the app service's Variables, set:
+   - `GEMINI_API_KEY` to your Gemini API key (add it in Railway; do not commit it).
+   - `DATABASE_URL` to the MySQL service URL reference, for example
+     `${{MySQL.MYSQL_URL}}` if the database service is named `MySQL`.
+4. Railway reads `railway.json`, starts the FastAPI app, and provides an HTTPS
+   domain. Open that domain to use the app; live transcription uses secure
+   WebSockets automatically.
+
 ### Docker (recommended)
 
 ```dockerfile

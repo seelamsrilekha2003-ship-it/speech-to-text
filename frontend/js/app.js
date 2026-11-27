@@ -15,7 +15,8 @@
 // ============================================================
 // Constants
 // ============================================================
-const WS_URL = `ws://${window.location.host}/ws/transcribe`;
+const WS_PROTOCOL = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+const WS_URL = `${WS_PROTOCOL}//${window.location.host}/ws/transcribe`;
 const SAMPLE_RATE = 16000;    // Required by Gemini Live
 const CHUNK_INTERVAL_MS = 100; // Send every 100ms
 const VISUALIZER_BARS = 20;

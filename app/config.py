@@ -26,6 +26,13 @@ class Settings(BaseSettings):
     def parse_cors(cls, v: str) -> str:
         return v  # kept as string; parsed in main.py
 
+    @field_validator("DATABASE_URL", mode="before")
+    @classmethod
+    def normalize_database_url(cls, value: str) -> str:
+        if value.startswith("mysql://"):
+            return value.replace("mysql://", "mysql+pymysql://", 1)
+        return value
+
     def get_cors_origins(self) -> List[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",")]
 
