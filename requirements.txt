@@ -1,0 +1,30 @@
+# Core Framework
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.12
+
+# Database
+sqlalchemy==2.0.36
+pymysql==1.1.1
+cryptography==43.0.3
+
+# Pydantic & Settings
+pydantic>=2.12.5
+pydantic-settings==2.6.1
+
+# Google Gemini Live API
+google-genai>=3.6.1
+
+# Environment
+python-dotenv==1.0.1
+
+# WebSockets (bundled with uvicorn[standard], listed for clarity)
+websockets==13.1
+
+# Testing
+pytest==8.3.3
+pytest-asyncio==0.24.0
+httpx>=0.23.0
+
+# Utilities
+aiofiles==24.1.0
